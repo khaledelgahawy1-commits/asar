@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتحف المصري | بوابة الحضارة الفرعونية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0c0a09;
+            --bg-card: #171412;
+            --bg-card-hover: #211c18;
+            --gold: #d4af37;
+            --gold-light: #f3d06b;
+            --gold-dark: #997a15;
+            --text-main: #f5f5f4;
+            --text-muted: #a8a29e;
+            --border-gold: rgba(212, 175, 55, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), transparent 50%),
+                linear-gradient(to bottom, #0c0a09, #14110f);
+        }
+
+        header {
+            background: rgba(12, 10, 9, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-size: 1.4rem;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .logo-text h1 {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            color: var(--gold-light);
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .main-tabs {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid var(--border-gold);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.08);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: #0c0a09;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+        }
+
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.45s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-banner {
+            background: linear-gradient(rgba(12, 10, 9, 0.72), rgba(12, 10, 9, 0.92)),
+                        url('https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1400&q=80') center/cover;
+            border: 1px solid var(--border-gold);
+            border-radius: 26px;
+            padding: 70px 45px;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .hero-banner h2 {
+            font-family: 'Amiri', serif;
+            font-size: 3.3rem;
+            color: var(--gold-light);
+            margin-bottom: 18px;
+            line-height: 1.25;
+        }
+
+        .hero-banner p {
+            max-width: 720px;
+            margin: 0 auto 30px;
+            color: #e7e5e4;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: #0c0a09;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            padding: 13px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        /* إحصائيات سريعة */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .stat-card i {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--gold-light);
+            font-weight: 900;
+        }
+
+        .stat-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        .sub-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .sub-tab-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            color: var(--text-muted);
+            padding: 9px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .sub-tab-btn.active, .sub-tab-btn:hover {
+            background: var(--gold);
+            color: #0c0a09;
+        }
+
+        .artifacts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .artifact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .artifact-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .artifact-img {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+            background: #221d1a;
+        }
+
+        .artifact-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .artifact-card:hover .artifact-img img {
+            transform: scale(1.08);
+        }
+
+        .era-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(12, 10, 9, 0.85);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .artifact-body {
+            padding: 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .artifact-body h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+        }
+
+        .artifact-body p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .artifact-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 14px;
+        }
+
+        .hall-tag {
+            font-size: 0.8rem;
+            color: var(--gold);
+        }
+
+        .details-btn {
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--gold-light);
+            border: 1px solid var(--border-gold);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .details-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .visit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .info-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .info-box h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.7rem;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .price-row:last-child { border-bottom: none; }
+
+        .price-tag {
+            color: var(--gold-light);
+            font-weight: 800;
+        }
+
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        .booking-form input, .booking-form select {
+            background: #0c0a09;
+            border: 1px solid var(--border-gold);
+            color: #fff;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+
+        .halls-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .hall-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 25px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .hall-num {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            min-width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.open { display: flex; }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--gold);
+            border-radius: 22px;
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.7rem;
+            color: var(--gold-light);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-content {
+            padding: 25px;
+            line-height: 1.8;
+            color: #e7e5e4;
+        }
+
+        .modal-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: rgba(212, 175, 55, 0.06);
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 18px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border-gold);
+            color: var(--text-muted);
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 992px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .artifacts-grid { grid-template-columns: repeat(2, 1fr); }
+            .visit-grid, .halls-list { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .artifacts-grid { grid-template-columns: 1fr; }
+            .hero-banner h2 { font-size: 2.2rem; }
+            .nav-container { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="openMainTab('home', document.querySelector('.tab-btn'))">
+                <div class="logo-icon"><i class="fas fa-ankh"></i></div>
+                <div class="logo-text">
+                    <h1>المتحف المصري</h1>
+                    <span>أعظم كنوز الحضارة الفرعونية</span>
+                </div>
+            </div>
+
+            <nav class="main-tabs">
+                <button class="tab-btn active" onclick="openMainTab('home', this)">
+                    <i class="fas fa-landmark"></i> الرئيسية
+                </button>
+                <button class="tab-btn" onclick="openMainTab('artifacts', this)">
+                    <i class="fas fa-crown"></i> الكنوز والآثار
+                </button>
+                <button class="tab-btn" onclick="openMainTab('halls', this)">
+                    <i class="fas fa-map-marked-alt"></i> دليل القاعات
+                </button>
+                <button class="tab-btn" onclick="openMainTab('tickets', this)">
+                    <i class="fas fa-ticket-alt"></i> التذاكر والزيارة
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+
+
+        <section id="home" class="tab-content active">
+            <div class="hero-banner">
+                <span class="hero-badge">تأسس عام 1902 • ميدان التحرير - القاهرة</span>
+                <h2>اكتشف أسرار 5000 عام من الحضارة</h2>
+                <p>يضم المتحف المصري أضخم مجموعة من الآثار المصرية القديمة في العالم، بدءاً من عصر ما قبل الأسرات وحتى العصرين اليوناني والروماني، بأكثر من 120 ألف قطعة أثرية نادرة.</p>
+                <div class="hero-actions">
+                    <button class="btn-gold" onclick="openMainTab('artifacts', document.querySelectorAll('.tab-btn')[1])">
+                        <i class="fas fa-eye"></i> استكشف الآثار الآن
+                    </button>
+                    <button class="btn-outline" onclick="openMainTab('tickets', document.querySelectorAll('.tab-btn')[3])">
+                        احجز تذكرتك
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>+120,000</h3>
+                    <p>قطعة أثرية نادرة</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-door-open"></i>
+                    <h3>107</h3>
+                    <p>قاعة عرض ملكية</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-scroll"></i>
+                    <h3>30</h3>
+                    <p>أسرة فرعونية موثقة</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-history"></i>
+                    <h3>1902</h3>
+                    <p>تاريخ الافتتاح الرسمي</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="artifacts" class="tab-content">
+            <div class="section-title">
+                <h2>أشهر القطع الأثرية بالمتحف</h2>
+                <p>اختر العصر التاريخي لتصفح الآثار أو اضغط على "التفاصيل" لقراءة القصة الكاملة لكل أثر</p>
+            </div>
+
+            <div class="sub-tabs">
+                <button class="sub-tab-btn active" onclick="filterEra('all', this)">جميع العصور (9)</button>
+                <button class="sub-tab-btn" onclick="filterEra('old', this)">الدولة القديمة</button>
+                <button class="sub-tab-btn" onclick="filterEra('middle', this)">الدولة الوسطى</button>
+                <button class="sub-tab-btn" onclick="filterEra('new', this)">الدولة الحديثة وتوت عنخ آمون</button>
+            </div>
+
+            <div class="artifacts-grid">
+                <div class="artifact-card" data-era="new">
+                    <div class="artifact-img">
+                        <span class="era-badge">الدولة الحديثة</span>
+                        <img src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=700&q=80" alt="قناع توت عنخ آمون">
+                    </div>
+                    <div class="artifact-body">
+                        <div>
+                            <h3>قناع الملك توت عنخ آمون</h3>
+                            <p>أشهر قطعة أثرية في العالم، مصنوع من الذهب الخالص بوزن 11 كجم ومرصع بالأحجار الكريمة واللازورد.</p>
+                        </div>
+                        <div class="artifact-footer">
+                            <span class="hall-tag"><i class="fas fa-map-pin"></i> قاعة 3 - الدور العلوي</span>
+                            <button class="details-btn" onclick="showArtifactModal('قناع الملك توت عنخ آمون', 'الأسرة 18 (حوالي 1323 ق.م)', 'ذهب خالص، لازورد، فيروز، كوارتز', 'اكتشفه هوارد كارتر عام 1922 في مقبرة KV62 بوادي الملوك. يمثل القناع الملك الشاب في هيئة أوزوريس إله العالم الآخر، وتزين جبهته رموز الحماية (الكوبرا والنسر).')">التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artifact-card" data-era="old">
+                    <div class="artifact-img">
+                        <span class="era-badge">بداية الأسرات</span>
+                        <img src="https://images.unsplash.com/photo-1599946347371-68eb71b16afc?auto=format&fit=crop&w=700&q=80" alt="لوحة نارمر">
+                    </div>
+                    <div class="artifact-body">
+                        <div>
+                            <h3>صلاية الملك نارمر (مينا)</h3>
+                            <p>أقدم وثيقة تاريخية توثق توحيد القطرين البحري والقبلي تحت حكم ملك واحد عام 3100 ق.م.</p>
+                        </div>
+                        <div class="artifact-footer">
+                            <span class="hall-tag"><i class="fas fa-map-pin"></i> قاعة 43 - الدور الأرضي</span>
+                            <button class="details-btn" onclick="showArtifactModal('صلاية الملك نارمر', 'الأسرة الأولى (حوالي 3100 ق.م)', 'حجر الشست الأخضر', 'عُثر عليها في هيراكونبوليس (الكوم الأحمر). تُظهر الملك نارمر على أحد الوجهين مرتدياً تاج الجنوب الأبيض، وعلى الوجه الآخر تاج الشمال الأحمر في إشارة رمزية لتوحيد مصر.')">التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artifact-card" data-era="old">
+                    <div class="artifact-img">
+                        <span class="era-badge">الدولة القديمة</span>
+                        <img src="https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=700&q=80" alt="تمثال خفرع">
+                    </div>
+                    <div class="artifact-body">
+                        <div>
+                            <h3>تمثال الملك خفرع</h3>
+                            <p>تحفة نحتية نادرة من حجر الديوريت شديد الصلابة، يظهر فيها الصقر حورس محتضناً رأس الملك لحمايته.</p>
+                        </div>
+                        <div class="artifact-footer">
+                            <span class="hall-tag"><i class="fas fa-map-pin"></i> قاعة 42 - الدور الأرضي</span>
+                            <button class="details-btn" onclick="showArtifactModal('تمثال الملك خفرع', 'الأسرة الرابعة (حوالي 2520 ق.م)', 'حجر الديوريت الأخضر', 'نُحت هذا التمثال لمعبد الوادي الخاص بالهرم الثاني بالجيزة. يُعد قمة الإتقان في النحت المصري القديم نظراً لصلابة حجر الديوريت وصعوبة تشكيله.')">التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artifact-card" data-era="old">
+                    <div class="artifact-img">
+                        <span class="era-badge">الدولة القديمة</span>
+                        <img src="https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?auto=format&fit=crop&w=700&q=80" alt="الكاتب المصري">
+                    </div>
+                    <div class="artifact-body">
+                        <div>
+                            <h3>تمثال الكاتب المصري الجالس</h3>
+                            <p>تمثال يجسد دقة الفن الواقعي في مصر القديمة بعيون مطعمة بالكريستال الصخري تبدو وكأنها تنظر إليك.</p>
+                        </div>
+                        <div class="artifact-footer">
+                            <span class="hall-tag"><i class="fas fa-map-pin"></i> قاعة 32 - الدور الأرضي</span>
+                            <button class="details-btn" onclick="showArtifactModal('تمثال الكاتب المصري', 'الأسرة الخامسة (حوالي 2450 ق.م)', 'حجر جيري ملون وكريستال صخري', 'يُظهر التمثال مكانة الكاتب الرفيعة في مصر القديمة، حيث يجلس متربعاً ممسكاً ببردية مفتوحة في حالة تركيز تام لتدوين ما يُملى عليه.')">التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artifact-card" data-era="middle">
+                    <div class="artifact-img">
+                        <span class="era-badge">الدولة الوسطى</span>
+                        <img src="https://images.unsplash.com/photo-1562679299-266edbefd6d7?auto=format&fit=crop&w=700&q=80" alt="تمثال منتوحتب الثاني">
+                    </div>
+                    <div class="artifact-body">
+                        <div>
+                            <h3>تمثال الملك منتوحتب الثاني</h3>
+                            <p>مؤسس عصر الدولة الوسطى ومُعيد توحيد البلاد، يظهر في تمثال مهيب يرتدي التاج الأحمر ورداء عيد الحب-سد.</p>
+                        </div>
+                        <div class="artifact-footer">
+                            <span class="hall-tag"><i class="fas fa-map-pin"></i> قاعة 26 - الدور الأرضي</span>
+                            <button class="details-btn" onclick="showArtifactModal('تمثال منتوحتب الثاني', 'الأسرة الحادية عشرة (حوالي 2000 ق.م)', 'حجر رملي ملون', 'اكتشفه هوارد كارتر عام 1900 في الدير البحري بالأقصر. يتميز بلون البشرة الأسود الذي يرمز للبعث والخصوبة في العقيدة المصرية القديمة.')">التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artifact-card" data-era="middle">
+                    <div class="artifact-img">
+                        <span class="era-badge">الدولة الوسطى</span>
+                        <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=700&q=80" alt="كنوز دهشور">
+                    </div>
+                    <div class="artifact-body">
+                        <div>
+                            <h3>حُلي ومجوهرات أميرات دهشور</h3>
+                            <p>أرقى ما أبدعه الصائغ المصري القديم من تيجان وقلادات ذهبية مطعمة بالعقيق والفيروز واللازورد.</p>
+                        </div>
+                        <div class="artifact-footer">
+                            <span class="hall-tag"><i class="fas fa-map-pin"></i> قاعة 4 - الدور العلوي</span>
+                            <button class="details-btn" onclick="showArtifactModal('مجوهرات أميرات دهشور', 'الأسرة الثانية عشرة (حوالي 1850 ق.م)', 'ذهب، عقيق أحمر، فيروز، لازورد', 'عُثر عليها في مقابر الأميرات بجوار أهرامات دهشور مثل الأميرة سات حتحور أيونت، وتعكس دقة متناهية في التطعيم بالزجاج الملون والأحجار شبه الكريمة.')">التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artifact-card" data-era="new">
+                    <div class="artifact-img">
+                        <span class="era-badge">الدولة الحديثة</span>
+                        <img src="https://images.unsplash.com/photo-1553913861-c0fddf2619ee?auto=format&fit=crop&w=700&q=80" alt="تمثال إخناتون">
+                    </div>
+                    <div class="artifact-body">
+                        <div>
+                            <h3>تمثال الملك إخناتون</h3>
+                            <p>نموذج فريد لمدرسة الفن الآتوني التي تميزت بالواقعية الشديدة والابتعاد عن القوالب التقليدية.</p>
+                        </div>
+                        <div class="artifact-footer">
+                            <span class="hall-tag"><i class="fas fa-map-pin"></i> قاعة 3 - الدور الأرضي</span>
+                            <button class="details-btn" onclick="showArtifactModal('تمثال الملك إخناتون', 'الأسرة الثامنة عشرة (حوالي 1350 ق.م)', 'حجر رملي', 'نُقل من معبد آتون بالكرنك، ويعكس الثورة الدينية والفنية التي قادها إخناتون بتصوير ملامحه الحقيقية بوضوح دون مثالية زائفة.')">التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="artifact-card" data-era="new">
+                    <div class="artifact-img">
+                        <span class="era-badge">الدولة الحديثة</span>
+                        <img src="https://images.unsplash.com/photo-1608500218890-c4f9019eef7f?auto=format&fit=crop&w=700&q=80" alt="تمثال حتشبسوت">
+                    </div>
+                    <div class="artifact-body">
+                        <div>
+                            <h3>تمثال الملكة حتشبسوت</h3>
+                            <p>واحدة من أقوى ملكات مصر، تظهر في هيئة ملكية كاملة مرتدية غطاء الرأس الملكي النمس واللحية المستعارة.</p>
+                        </div>
+                        <div class="artifact-footer">
+                            <span class="hall-tag"><i class="fas fa-map-pin"></i> قاعة 12 - الدور الأرضي</span>
+                            <button class="details-btn" onclick="showArtifactModal('تمثال الملكة حتشبسوت', 'الأسرة الثامنة عشرة (حوالي 1470 ق.م)', 'جرانيت أحمر', 'عُثر عليه في معبدها الجنائزي بالدير البحري. حكمت مصر لأكثر من 20 عاماً شهدت فيها البلاد ازدهاراً تجارياً ومعمارياً كبيراً.')">التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artifact-card" data-era="old">
+                    <div class="artifact-img">
+                        <span class="era-badge">الدولة القديمة</span>
+                        <img src="https://images.unsplash.com/photo-1590080874088-eec64895b423?auto=format&fit=crop&w=700&q=80" alt="تمثال شيخ البلد">
+                    </div>
+                    <div class="artifact-body">
+                        <div>
+                            <h3>تمثال كاعبر (شيخ البلد)</h3>
+                            <p>تمثال منحوت من خشب الجميز بدقة مذهلة، أطلق عليه العمال اسم "شيخ البلد" لشبهه الكبير بعمدة قريتهم.</p>
+                        </div>
+                        <div class="artifact-footer">
+                            <span class="hall-tag"><i class="fas fa-map-pin"></i> قاعة 42 - الدور الأرضي</span>
+                            <button class="details-btn" onclick="showArtifactModal('تمثال كاعبر (شيخ البلد)', 'الأسرة الخامسة (حوالي 2450 ق.م)', 'خشب الجميز، نحاس، كريستال صخري', 'يُعد من أروع التماثيل الخشبية الباقية من عصر الدولة القديمة، وتتميز عيناه بقدرة فائقة على محاكاة العين البشرية باستخدام النحاس والكريستال.')">التفاصيل</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="halls" class="tab-content">
+            <div class="section-title">
+                <h2>خريطة وتوزيع قاعات المتحف</h2>
+                <p>تم ترتيب قاعات المتحف المصري زمنياً في الدور الأرضي وموضوعياً في الدور العلوي</p>
+            </div>
+
+            <div class="halls-list">
+                <div class="hall-card">
+                    <div class="hall-num">01</div>
+                    <div>
+                        <h3 style="color: var(--gold-light); margin-bottom: 6px;">البهو الرئيسي (الروتندا)</h3>
+                        <p style="color: var(--text-muted); font-size: 0.92rem;">يضم التماثيل الضخمة للملوك، وفي مقدمتها تمثال الملك أمنحتب الثالث والملكة تي بارتفاع يتجاوز 7 أمتار.</p>
+                    </div>
+                </div>
+
+                <div class="hall-card">
+                    <div class="hall-num">02</div>
+                    <div>
+                        <h3 style="color: var(--gold-light); margin-bottom: 6px;">قاعات الدولة القديمة (قاعات 31 - 48)</h3>
+                        <p style="color: var(--text-muted); font-size: 0.92rem;">مخصصة لعصر بناة الأهرامات وتضم تماثيل خوفو، خفرع، منكاورع، وكنوز مقابر سقارة والجيزة.</p>
+                    </div>
+                </div>
+
+                <div class="hall-card">
+                    <div class="hall-num">03</div>
+                    <div>
+                        <h3 style="color: var(--gold-light); margin-bottom: 6px;">قاعات الدولة الحديثة (قاعات 6 - 15)</h3>
+                        <p style="color: var(--text-muted); font-size: 0.92rem;">تستعرض عصر الإمبراطورية المصرية وآثار تحتمس الثالث، حتشبسوت، رمسيس الثاني، وفن تل العمارنة.</p>
+                    </div>
+                </div>
+
+                <div class="hall-card">
+                    <div class="hall-num">04</div>
+                    <div>
+                        <h3 style="color: var(--gold-light); margin-bottom: 6px;">الدور العلوي - كنوز المقابر الملكية</h3>
+                        <p style="color: var(--text-muted); font-size: 0.92rem;">يضم مقتنيات يويا وتويا، كنوز تانيس الفضية والذهبية، البرديات، والمومياوات الحيوانية.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tickets" class="tab-content">
+            <div class="section-title">
+                <h2>مواعيد الزيارة وأسعار التذاكر</h2>
+                <p>خطط لزيارتك القادمة للمتحف المصري بميدان التحرير</p>
+            </div>
+
+            <div class="visit-grid">
+                <div class="info-box">
+                    <h3><i class="fas fa-clock"></i> مواعيد العمل وأسعار الدخول</h3>
+                    <div class="price-row">
+                        <span>مواعيد الزيارة اليومية</span>
+                        <span class="price-tag">9:00 صباحاً – 5:00 مساءً</span>
+                    </div>
+                    <div class="price-row">
+                        <span>تذكرة المصريين / العرب</span>
+                        <span class="price-tag">30 جنيه مصري</span>
+                    </div>
+                    <div class="price-row">
+                        <span>الطلاب المصريون / العرب</span>
+                        <span class="price-tag">10 جنيه مصري</span>
+                    </div>
+                    <div class="price-row">
+                        <span>تذكرة الزائر الأجنبي</span>
+                        <span class="price-tag">450 جنيه مصري</span>
+                    </div>
+                    <div class="price-row">
+                        <span>الطالب الأجنبي</span>
+                        <span class="price-tag">230 جنيه مصري</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3><i class="fas fa-ticket-alt"></i> احجز تذكرتك إلكترونياً</h3>
+                    <form class="booking-form" onsubmit="confirmBooking(event)">
+                        <input type="text" placeholder="الاسم بالكامل" required>
+                        <input type="date" required>
+                        <select required>
+                            <option value="">اختر فئة التذكرة</option>
+                            <option>مصري / عربي (30 ج.م)</option>
+                            <option>طالب مصري / عربي (10 ج.م)</option>
+                            <option>زائر أجنبي (450 ج.م)</option>
+                        </select>
+                        <input type="number" min="1" max="10" value="1" placeholder="عدد التذاكر" required>
+                        <button type="submit" class="btn-gold" style="justify-content: center;">تأكيد الحجز</button>
+                    </form>
+                    <p id="bookingMsg" style="color: #4ade80; margin-top: 12px; font-weight: 700; display: none;"></p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="modal" id="artifactModal" onclick="closeModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modalTitle">اسم الأثر</h3>
+                <button class="close-modal" onclick="document.getElementById('artifactModal').classList.remove('open')">&times;</button>
+            </div>
+            <div class="modal-content">
+                <p id="modalDesc"></p>
+                <div class="modal-meta">
+                    <div><strong style="color: var(--gold);">العصر:</strong> <span id="modalEra"></span></div>
+                    <div><strong style="color: var(--gold);">مادة الصنع:</strong> <span id="modalMaterial"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        المتحف المصري بالقاهرة • ميدان التحرير | جميع الحقوق محفوظة © 2026
+    </footer>
+
+    <script>
+        // التنقل بين التبويبات الرئيسية
+        function openMainTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            if (btn) btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // فلترة الآثار حسب العصر (تبويبات فرعية)
+        function filterEra(era, btn) {
+            document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.artifact-card');
+            cards.forEach(card => {
+                if (era === 'all' || card.getAttribute('data-era') === era) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // فتح نافذة تفاصيل الأثر
+        function showArtifactModal(title, era, material, desc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalEra').innerText = era;
+            document.getElementById('modalMaterial').innerText = material;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('artifactModal').classList.add('open');
+        }
+
+        function closeModal(e) {
+            if (e.target.id === 'artifactModal') {
+                document.getElementById('artifactModal').classList.remove('open');
+            }
+        }
+
+        // رسالة تأكيد الحجز
+        function confirmBooking(e) {
+            e.preventDefault();
+            const msg = document.getElementById('bookingMsg');
+            msg.innerText = "✓ تم تسجيل طلب الحجز بنجاح! رقم الحجز المرجعي: #EGY-" + Math.floor(1000 + Math.random() * 9000);
+            msg.style.display = "block";
+        }
+    </script>
+</body>
+</html>
